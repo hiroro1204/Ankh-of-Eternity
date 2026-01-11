@@ -1,0 +1,106 @@
+@use "../global" as g;
+
+/*!
+component > brands-item
+------------------------------
+*/
+.c-brands-item {
+  counter-increment: brands-item-counter;
+  width: 300rem;
+  display: flex;
+  flex-direction: column;
+  gap: 8rem;
+
+  @include g.mq() {
+    width: 500rem;
+    gap: 16rem;
+  }
+
+  @media (any-hover: hover) {
+    a:hover {
+      .c-brands-item-image img {
+        scale: 1.05;
+      }
+      .c-arrow::before {
+        animation: arrow-slide 0.5s ease;
+      }
+    }
+  }
+}
+
+.c-brands-item-image {
+  position: relative;
+  overflow: hidden;
+
+  img {
+    aspect-ratio: 300/200;
+    height: auto;
+    object-fit: cover;
+    transition: scale 0.3s ease;
+
+    @include g.mq() {
+      aspect-ratio: 500/333;
+    }
+  }
+
+  &::after {
+    content: counter(brands-item-counter, decimal-leading-zero);
+    position: absolute;
+    top: 104rem;
+    right: 8rem;
+    font-size: 96rem;
+    font-family: var(--font-family-en);
+    color: color-mix(in srgb, var(--color-font-white) 50%, transparent);
+    letter-spacing: 0;
+    line-height: normal;
+
+    // ホバー時のscaleアニメーションで文字の太さがガタつくのを防ぐ
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+
+    @include g.mq() {
+      font-size: 152rem;
+      top: 176rem;
+      right: 0;
+    }
+  }
+}
+
+.c-brands-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8rem;
+  margin-top: 8rem;
+
+  @include g.mq() {
+    margin-top: 16rem;
+    flex-direction: row;
+    gap: 16rem;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.c-brands-item-title {
+  display: flex;
+  flex-direction: column;
+  gap: 8rem;
+}
+
+.c-brands-item-title-en {
+  font-family: var(--font-family-en);
+  font-size: 24rem;
+  letter-spacing: 0.05em;
+  color: var(--color-font-primary);
+}
+
+.c-brands-item-title-ja {
+  font-size: 14rem;
+}
+
+.c-brands-item-button {
+  display: flex;
+  justify-content: flex-end;
+}

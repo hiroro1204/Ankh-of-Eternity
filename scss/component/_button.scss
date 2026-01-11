@@ -5,4 +5,22 @@ component > button
 ------------------------------
 */
 .c-button {
+  display: inline-flex;
+  gap: 24rem;
+  align-items: center;
+
+  span {
+    font-family: var(--font-family-en);
+    color: var(--color-font-primary-bg-dark);
+    font-size: 20rem;
+  }
+
+  @media (any-hover: hover) {
+    &:hover,
+    &:focus-visible {
+      .c-arrow::before {
+        animation: arrow-slide 0.5s ease;
+      }
+    }
+  }
 }

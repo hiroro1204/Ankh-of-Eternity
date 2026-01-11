@@ -1,0 +1,73 @@
+@use "../global" as g;
+
+/*!
+component > arrow
+------------------------------
+*/
+.c-arrow {
+  --size: 64rem;
+  --size-sp: 40rem;
+  --size-lg: 72rem;
+
+  width: 64rem;
+  aspect-ratio: 1 / 1;
+  box-shadow: 0 0 0 1px var(--color-font-primary-bg-dark) inset;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+
+  &::before {
+    content: "";
+    width: 18rem;
+    height: 26rem;
+    display: block;
+    mask-image: url(/img/arrow.svg);
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    mask-position: center;
+    background-color: var(--color-font-primary-bg-dark);
+    transition: translate 0.3s ease;
+  }
+}
+
+/* ホバーアニメーション */
+// それぞれの要素で共通のアニメーションを使用する
+@keyframes arrow-slide {
+  0% {
+    translate: 0 0;
+    opacity: 1;
+  }
+  50% {
+    translate: 100% 0;
+    opacity: 0;
+  }
+  51% {
+    translate: -100% 0;
+    opacity: 0;
+  }
+  100% {
+    translate: 0 0;
+    opacity: 1;
+  }
+}
+
+.c-arrow--brands {
+  width: var(--size-sp);
+
+  @include g.mq() {
+    width: var(--size-lg);
+  }
+}
+
+.c-arrow--subpages {
+  width: var(--size-sp);
+  box-shadow: 0 0 0 1px var(--color-font-white) inset;
+
+  &::before {
+    background-color: var(--color-font-white);
+  }
+
+  @include g.mq() {
+    width: var(--size);
+  }
+}

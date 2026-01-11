@@ -1,0 +1,176 @@
+@use "../../global" as g;
+
+/*!
+page > top > top-describe
+------------------------------
+*/
+.top-describe {
+  --image-height: 380rem;
+
+  display: grid;
+  grid-template-rows: var(--image-height) 1fr;
+
+  @include g.mq() {
+    --image-height: 800rem;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: var(--image-height);
+  }
+}
+
+.top-describe-image {
+  position: relative;
+  overflow: hidden;
+
+  // パララックス設定
+  --parallax-move-range: 20%; // パララックスで移動する範囲（上下）
+  --parallax-image-scale: 130%; // パララックス用の画像拡大率
+  --parallax-animation-exit: 75%; // アニメーション終了位置
+
+  // グラデーション設定
+  --gradient-start-position: 35%; // グラデーション開始位置
+  --gradient-opacity: 0.6; // グラデーションの最大不透明度
+
+  // スクロールに応じたタイムラインを定義（子要素のアニメーションで参照）
+  view-timeline-name: --top-describe-image-parallax;
+  view-timeline-axis: block;
+
+  @include g.mq() {
+    grid-column: 2 / 3;
+    grid-row: 1 / 2;
+  }
+
+  // グラデーションを疑似要素で適用
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0) var(--gradient-start-position),
+      rgba(0, 0, 0, var(--gradient-opacity)) 100%
+    );
+    z-index: 1;
+    pointer-events: none;
+  }
+}
+
+.top-describe-image-parallax {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+
+  img {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    display: block;
+    width: 100%;
+    height: var(
+      --parallax-image-scale,
+      150%
+    ); // パララックス効果で上下に動くため、親要素より大きく設定
+    transform: translateY(-50%);
+    will-change: transform;
+    object-fit: cover;
+    object-position: center;
+
+    // スクロールに応じたパララックスアニメーション
+    // 親要素のview-timeline-nameを参照
+    animation: parallaxMove linear both;
+    animation-timeline: --top-describe-image-parallax;
+    // 要素がビューポートに入ったときから指定した位置までアニメーション
+    animation-range: entry 0% exit var(--parallax-animation-exit, 75%);
+  }
+}
+
+// パララックスアニメーションのキーフレーム
+// 中央位置から上下に移動（移動範囲は親要素のカスタムプロパティで制御）
+@keyframes parallaxMove {
+  from {
+    transform: translateY(calc(-50% - var(--parallax-move-range, 20%)));
+  }
+  to {
+    transform: translateY(calc(-50% + var(--parallax-move-range, 20%)));
+  }
+}
+
+.top-describe-image-text {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 112rem 20rem 0;
+  opacity: 0.8;
+  color: var(--color-font-white);
+  font-family: var(--font-family-en);
+  font-size: 12rem;
+  line-height: 1.8;
+  letter-spacing: 0.05em;
+  z-index: 2;
+
+  @include g.mq() {
+    padding: 373rem 80rem 0 100rem;
+    font-size: 14rem;
+    line-height: 2.5;
+  }
+
+  span {
+    display: block;
+  }
+}
+
+.top-describe-content {
+  background-color: var(--color-bg-red);
+  padding: 56rem 20rem;
+
+  @include g.mq() {
+    grid-column: 1 / 2;
+    grid-row: 1 / 2;
+    padding: 112rem 80rem;
+  }
+}
+
+.top-describe-content-title {
+  color: var(--color-font-primary-bg-dark);
+  font-size: 64rem;
+  line-height: 1.1;
+  letter-spacing: 0.05em;
+
+  @include g.mq() {
+    font-size: 108rem;
+  }
+
+  span {
+    display: block;
+
+    @include g.mq() {
+      display: inline;
+    }
+  }
+}
+
+.top-describe-content-text-wrapper {
+  display: grid;
+  gap: 16rem;
+  margin-top: 32rem;
+
+  @include g.mq() {
+    margin-top: 82rem;
+  }
+}
+
+.top-describe-content-text {
+  color: var(--color-font-white);
+  font-size: 15rem;
+  line-height: 2;
+
+  @include g.mq() {
+    font-size: 16rem;
+    line-height: 2.5;
+  }
+}

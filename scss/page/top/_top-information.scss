@@ -1,0 +1,53 @@
+@use "../../global" as g;
+
+/*!
+page > top > top-information
+------------------------------
+*/
+
+.top-information {
+  background-color: var(--color-bg-darkblue);
+  width: 360rem;
+  margin-top: -20rem;
+  padding-block: 48rem;
+  position: relative;
+  z-index: var(--z-index-default);
+
+  @include g.mq() {
+    width: 1320rem;
+    margin-top: -56rem;
+    padding-block: 80rem;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0 80rem;
+  }
+}
+
+.top-information-title {
+  @include g.mq() {
+    grid-column: 1 / 2;
+    grid-row: 1 / 2;
+  }
+}
+
+.top-information-list {
+  margin-top: 56rem;
+
+  @include g.mq() {
+    grid-column: 2 / 3;
+    grid-row: 1 / 3;
+    margin-top: 0;
+  }
+}
+
+.top-information-button {
+  margin-top: 56rem;
+  display: flex;
+  justify-content: flex-end;
+
+  @include g.mq() {
+    grid-column: 1 / 2;
+    grid-row: 2 / 3;
+    justify-content: flex-start;
+  }
+}

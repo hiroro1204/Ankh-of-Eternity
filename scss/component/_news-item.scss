@@ -1,0 +1,63 @@
+@use "../global" as g;
+
+/*!
+component > news-item
+------------------------------
+*/
+.c-news-item {
+  color: var(--color-font-white);
+  display: grid;
+  padding: 20rem 16rem 19rem;
+  gap: 8rem 0;
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--color-font-white) 10%, transparent);
+  transition: color 0.3s ease;
+
+  @include g.mq() {
+    grid-template-columns: 120rem 1fr;
+    padding: 32rem 16rem 31rem;
+    gap: 0 16rem;
+  }
+
+  @media (any-hover: hover) {
+    &:hover,
+    &:focus-visible {
+      color: var(--color-font-primary-bg-dark);
+
+      .c-news-item-title::after {
+        translate: 8rem 0;
+      }
+    }
+  }
+}
+
+.c-news-item-date {
+  font-family: var(--font-family-en);
+  font-size: 18rem;
+  letter-spacing: 0.05em;
+}
+
+.c-news-item-title {
+  font-size: 16rem;
+  font-weight: 400;
+  line-height: 1.7;
+  letter-spacing: 0.1em;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16rem;
+
+  &::after {
+    content: "";
+    display: block;
+    width: 18rem;
+    height: 26rem;
+    mask-image: url(/img/arrow.svg);
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    mask-position: center;
+    background-color: var(--color-font-primary-bg-dark);
+    flex-shrink: 0;
+    transition: translate 0.3s ease;
+  }
+}

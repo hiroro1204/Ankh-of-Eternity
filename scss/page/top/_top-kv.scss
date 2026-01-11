@@ -4,3 +4,120 @@
 page > top > top-kv
 ------------------------------
 */
+.top-kv {
+  height: 100vh;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
+    url(/img/fv.jpg);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.top-kv-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  inset: 0;
+  // background-color: var(--color-bg-darkblue);
+  backdrop-filter: blur(24px);
+
+  /* 穴の半径をCSS変数で制御 */
+  --r: 0vmax;
+
+  /* KVアニメーションのためのマスク */
+  /* 穴の内側は透明、外側は不透明（黒が残る） */
+  -webkit-mask-image: radial-gradient(
+    circle at 50% 50%,
+    transparent 0,
+    transparent calc(var(--r) - 40px),
+    rgba(0, 0, 0, 0.8) var(--r)
+  );
+  mask-image: radial-gradient(
+    circle at 50% 50%,
+    transparent 0,
+    transparent calc(var(--r) - 40px),
+    rgba(0, 0, 0, 0.8) var(--r)
+  );
+
+  will-change: -webkit-mask-image, mask-image;
+}
+
+.top-kv-copy {
+  z-index: 2;
+  color: var(--color-font-white);
+  position: relative;
+}
+
+.top-kv-copy-en {
+  font-family: var(--font-family-en);
+  font-size: 80rem;
+  line-height: 1.1;
+  letter-spacing: 0.05em;
+
+  span {
+    display: block;
+
+    @include g.mq() {
+      display: inline;
+    }
+  }
+}
+
+.top-kv-copy-ja {
+  margin-top: 24rem;
+  font-size: 18rem;
+  line-height: normal;
+}
+
+.top-kv-scrolldown {
+  display: none;
+
+  @include g.mq() {
+    display: flex;
+    position: absolute;
+    bottom: 40rem;
+    right: 35rem;
+    flex-direction: column;
+    align-items: center;
+    gap: 15rem;
+
+    &::after {
+      content: "";
+      display: block;
+      width: 1rem;
+      height: 50rem;
+      background-color: var(--color-font-primary-bg-dark);
+      scale: 0;
+      opacity: 1;
+      transform-origin: top;
+      animation: scrollDown 1.5s ease-out infinite;
+
+      @keyframes scrollDown {
+        0% {
+          scale: 0;
+          opacity: 1;
+        }
+        50% {
+          scale: 1;
+          opacity: 1;
+        }
+        100% {
+          scale: 1;
+          opacity: 0;
+        }
+      }
+    }
+
+    span {
+      font-family: var(--font-family-en);
+      font-size: 16rem;
+      line-height: normal;
+      letter-spacing: 0.05em;
+      color: var(--color-font-primary-bg-dark);
+    }
+  }
+}

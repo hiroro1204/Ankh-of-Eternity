@@ -1,0 +1,112 @@
+@use "../global" as g;
+
+/*!
+component > subpages-item
+------------------------------
+*/
+.c-subpages-item {
+  width: 340rem;
+  height: 224rem;
+  position: relative;
+
+  a {
+    display: block;
+    width: 100%;
+    height: 100%;
+    position: relative;
+    z-index: var(--z-index-default);
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.4);
+      z-index: 0;
+    }
+
+    @media (any-hover: hover) {
+      &:hover,
+      &:focus-visible {
+        .c-arrow::before {
+          animation: arrow-slide 0.5s ease;
+        }
+
+        .c-subpages-item-image img {
+          scale: 1.05;
+        }
+      }
+    }
+  }
+
+  @include g.mq() {
+    width: 576rem;
+    height: 336rem;
+  }
+}
+
+.c-subpages-item-image {
+  height: 100%;
+  overflow: hidden;
+  position: relative;
+  z-index: var(--z-index-negative);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: left;
+    transition: scale 0.3s ease;
+  }
+}
+
+.c-subpages-item-info {
+  width: fit-content;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  display: grid;
+  grid-template-columns: 218rem 1fr;
+  grid-auto-rows: min-content min-content;
+  gap: 24rem 34rem;
+
+  @include g.mq() {
+    grid-template-columns: 298rem 1fr;
+    gap: 34rem 134rem;
+  }
+}
+
+.c-subpages-item-title {
+  grid-column: 1/3;
+  grid-row: 1/2;
+
+  @include g.mq() {
+    grid-column: 1/2;
+    grid-row: 1/2;
+  }
+}
+
+.c-subpages-item-description {
+  grid-column: 1/2;
+  grid-row: 2/3;
+  color: var(--color-font-white);
+
+  @include g.mq() {
+    grid-column: 1/3;
+    grid-row: 2/3;
+  }
+}
+
+.c-subpages-item-button {
+  grid-column: 2/3;
+  grid-row: 2/3;
+  align-self: center;
+
+  @include g.mq() {
+    grid-column: 2/3;
+    grid-row: 1/3;
+  }
+}

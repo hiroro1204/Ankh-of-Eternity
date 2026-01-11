@@ -4,13 +4,30 @@
 foundation > base
 ------------------------------
 */
-body {
-    line-height: 1.8;
-    font-size: 16px;
-    color: var(--color-font-base);
-    font-family: var(--font-family-base);
+:root {
+  --base-vw: 380;
 
-    @include g.mq() {
-        font-size: 18px;
-    }
+  @include g.mq() {
+    --base-vw: 1440;
+  }
+}
+
+html {
+  font-size: calc(100vw / var(--base-vw));
+  // スクロールバーが表示されるようにし、dialogが表示されたときのガタツキを防ぐ
+  overflow: auto;
+  scrollbar-gutter: stable;
+}
+
+body {
+  font-size: 16rem;
+  line-height: 1.7;
+  letter-spacing: 0.1em;
+  color: var(--color-font-base);
+  font-family: var(--font-family-base);
+  font-weight: 400;
+
+  @include g.mq() {
+    font-size: 18rem;
+  }
 }

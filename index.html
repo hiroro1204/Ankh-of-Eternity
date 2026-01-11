@@ -1,36 +1,574 @@
 <!DOCTYPE html>
 <html lang="ja">
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width,initial-scale=1" />
-        <title>コーディングテンプレート</title>
-        <meta name="description" content="ページの説明" />
-        <meta name="format-detection" content="telephone=no" />
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>コーディングテンプレート</title>
+    <meta name="description" content="ページの説明" />
+    <meta name="format-detection" content="telephone=no" />
 
-        <!-- favicon/webclipicon -->
-        <link rel="icon" href="img/favicon.ico" />
-        <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
-        <link rel="apple-touch-icon" href="img/webclip.png" />
+    <!-- favicon/webclipicon -->
+    <link rel="icon" href="img/favicon.ico" />
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="img/webclip.png" />
 
-        <!-- ogp -->
-        <meta property="og:site_name" content="サイト名" />
-        <meta property="og:url" content="URL" />
-        <meta property="og:type" content="website or article" />
-        <meta property="og:title" content="ページのタイトル" />
-        <meta property="og:description" content="ページの説明" />
-        <meta property="og:image" content="URL" />
-        <meta property="og:locale" content="ja_JP" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:description" content="ページの説明" />
-        <meta name="twitter:image:src" content="URL" />
+    <!-- ogp -->
+    <meta property="og:site_name" content="サイト名" />
+    <meta property="og:url" content="URL" />
+    <meta property="og:type" content="website or article" />
+    <meta property="og:title" content="ページのタイトル" />
+    <meta property="og:description" content="ページの説明" />
+    <meta property="og:image" content="URL" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:description" content="ページの説明" />
+    <meta name="twitter:image:src" content="URL" />
 
-        <!-- css -->
-        <link rel="stylesheet" href="css/style.css" />
+    <!-- google fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400..900&family=Shippori+Mincho:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
 
-        <!-- js -->
-        <script type="module" src="js/main.js"></script>
-    </head>
-    <body>
-        <h1>コーディングテンプレート</h1>
-    </body>
+    <!-- css -->
+    <link rel="stylesheet" href="css/style.css" />
+
+    <!-- js -->
+    <!-- GSAP -->
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"
+      integrity="sha512-7eHRwcbYkK4d9g/6tD/mhkf++eoTHwpNM9woBxtPUBWm67zeAfFC+HrdoE2GanKeocly/VxeLvIqwvCdk7qScg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+      defer
+    ></script>
+    <script type="module" src="js/main.js"></script>
+  </head>
+
+  <body>
+    <header class="l-header js-header">
+      <div class="l-header-logo l-header-logo--kv">
+        <a href="/">
+          <img
+            class="l-header-logo-image"
+            src="img/logo.svg"
+            alt="Ankh of Eternity"
+            width="100"
+            height="100"
+          />
+        </a>
+      </div>
+      <dialog class="l-header-menu js-header-menu" aria-label="メニュー">
+        <button
+          aria-label="メニューを閉じる"
+          class="l-header-menu-close-button js-header-menu-close-button"
+        ></button>
+        <div class="l-header-logo">
+          <a href="/">
+            <img
+              class="l-header-logo-image"
+              src="img/logo.svg"
+              alt="logo"
+              width="100"
+              height="100"
+            />
+          </a>
+        </div>
+        <nav class="l-header-menu-nav" aria-label="メニュー">
+          <ul class="l-header-menu-list">
+            <li class="l-header-menu-item l-header-menu-item--top">
+              <a href="/">
+                <span class="l-header-menu-text-en">Information</span>
+                <span class="l-header-menu-text-ja">新着情報</span>
+              </a>
+            </li>
+            <li class="l-header-menu-item">
+              <a href="/">
+                <span class="l-header-menu-text-en">Brands</span>
+                <span class="l-header-menu-text-ja">取り扱いブランド</span>
+              </a>
+            </li>
+            <li class="l-header-menu-item">
+              <a href="/">
+                <span class="l-header-menu-text-en">Travel</span>
+                <span class="l-header-menu-text-ja">旅行案内</span>
+              </a>
+            </li>
+            <li class="l-header-menu-item">
+              <a href="/">
+                <span class="l-header-menu-text-en">Recruit</span>
+                <span class="l-header-menu-text-ja">採用情報</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </dialog>
+
+      <button
+        aria-label="メニューを開く"
+        class="l-header-menu-open-button js-header-menu-open-button"
+      ></button>
+      <button
+        aria-label="メニューを開く"
+        class="l-header-menu-open-button--fixed js-header-menu-open-button-fixed"
+      ></button>
+    </header>
+
+    <main>
+      <div class="top-kv js-kv">
+        <div class="top-kv-overlay js-kv-overlay"></div>
+        <div class="top-kv-copy">
+          <p class="top-kv-copy-en">
+            <span>Ankh</span>
+            <span>of</span>
+            <span>Eternity</span>
+          </p>
+          <p class="top-kv-copy-ja">絢爛なる織りの極致、ペルシャ絨毯</p>
+        </div>
+        <div class="top-kv-scrolldown js-kv-scrolldown">
+          <span>Scroll</span>
+        </div>
+      </div>
+
+      <section class="top-information l-container-s js-top-information">
+        <div class="top-information-title">
+          <div class="c-title">
+            <span class="c-title-en">Information</span>
+            <h2 class="c-title-ja">新着情報</h2>
+            <span class="c-title-line"></span>
+          </div>
+        </div>
+
+        <ul class="top-information-list">
+          <li class="top-information-item">
+            <article>
+              <a href="#" class="c-news-item">
+                <time datetime="2024-02-06" class="c-news-item-date"
+                  >2024.02.06</time
+                >
+                <h3 class="c-news-item-title">新商品入荷のお知らせ</h3>
+              </a>
+            </article>
+          </li>
+          <li>
+            <article>
+              <a href="#" class="c-news-item">
+                <time datetime="2024-02-06" class="c-news-item-date"
+                  >2024.02.06</time
+                >
+                <h3 class="c-news-item-title">
+                  Wehサイトをリニューアルしました
+                </h3>
+              </a>
+            </article>
+          </li>
+          <li>
+            <article>
+              <a href="#" class="c-news-item">
+                <time datetime="2024-02-06" class="c-news-item-date"
+                  >2024.02.06</time
+                >
+                <h3 class="c-news-item-title">
+                  ペルシャ絨毯の専門家による講演会開催
+                </h3>
+              </a>
+            </article>
+          </li>
+        </ul>
+        <div class="top-information-button">
+          <a href="#" class="c-button">
+            <span>View More</span>
+            <span class="c-arrow"></span>
+          </a>
+        </div>
+      </section>
+
+      <section class="top-brands l-container">
+        <div class="top-brands-title">
+          <div class="c-title-lg">
+            <span class="c-title-lg-en">Brands</span>
+            <h2 class="c-title-lg-ja">取り扱いブランド</h2>
+          </div>
+        </div>
+
+        <ul class="top-brands-list l-container-s">
+          <li class="top-brands-item">
+            <article class="c-brands-item">
+              <a href="#">
+                <div class="c-brands-item-image">
+                  <img
+                    src="img/image_brand-item_01.jpg"
+                    alt=""
+                    width="1500"
+                    height="1000"
+                  />
+                </div>
+                <div class="c-brands-item-info">
+                  <div class="c-brands-item-title">
+                    <span class="c-brands-item-title-en"
+                      >Caravan of Dreams</span
+                    >
+                    <h3 class="c-brands-item-title-ja">
+                      踏みしめれば、夢の世界へ旅立つ
+                    </h3>
+                  </div>
+                  <div class="c-brands-item-button">
+                    <span class="c-arrow c-arrow--brands"></span>
+                  </div>
+                </div>
+              </a>
+            </article>
+          </li>
+          <li class="top-brands-item">
+            <article class="c-brands-item">
+              <a href="#">
+                <div class="c-brands-item-image">
+                  <img
+                    src="img/image_brand-item_02.jpg"
+                    alt=""
+                    width="1500"
+                    height="1000"
+                  />
+                </div>
+                <div class="c-brands-item-info">
+                  <div class="c-brands-item-title">
+                    <span class="c-brands-item-title-en"
+                      >Silk Road Treasures</span
+                    >
+                    <h3 class="c-brands-item-title-ja">
+                      歴史と文化を織り込んだ、至宝の絨毯
+                    </h3>
+                  </div>
+                  <div class="c-brands-item-button">
+                    <span class="c-arrow c-arrow--brands"></span>
+                  </div>
+                </div>
+              </a>
+            </article>
+          </li>
+          <li class="top-brands-item">
+            <article class="c-brands-item">
+              <a href="#">
+                <div class="c-brands-item-image">
+                  <img
+                    src="img/image_brand-item_03.jpg"
+                    alt=""
+                    width="1500"
+                    height="1000"
+                  />
+                </div>
+                <div class="c-brands-item-info">
+                  <div class="c-brands-item-title">
+                    <span class="c-brands-item-title-en"
+                      >Persian Palace Rugs</span
+                    >
+                    <h3 class="c-brands-item-title-ja">
+                      王侯貴族も愛した、格式と伝統の絨毯
+                    </h3>
+                  </div>
+                  <div class="c-brands-item-button">
+                    <span class="c-arrow c-arrow--brands"></span>
+                  </div>
+                </div>
+              </a>
+            </article>
+          </li>
+          <li class="top-brands-item">
+            <article class="c-brands-item">
+              <a href="#">
+                <div class="c-brands-item-image">
+                  <img
+                    src="img/image_brand-item_04.jpg"
+                    alt=""
+                    width="1500"
+                    height="1000"
+                  />
+                </div>
+                <div class="c-brands-item-info">
+                  <div class="c-brands-item-title">
+                    <span class="c-brands-item-title-en">The Woven Oasis</span>
+                    <h3 class="c-brands-item-title-ja">
+                      王侯貴族も愛した、格式と伝統の絨毯
+                    </h3>
+                  </div>
+                  <div class="c-brands-item-button">
+                    <span class="c-arrow c-arrow--brands"></span>
+                  </div>
+                </div>
+              </a>
+            </article>
+          </li>
+        </ul>
+      </section>
+
+      <section class="top-describe l-container">
+        <div class="top-describe-image">
+          <div class="top-describe-image-parallax">
+            <img
+              src="/img/bg_describe_pc.jpg"
+              alt=""
+              width="100"
+              height="100"
+            />
+          </div>
+          <p class="top-describe-image-text">
+            <span>
+              By combining these two symbols, the Ankh represents the hope of
+              eternal life after death. It was believed that the Ankh could open
+              the gates to the afterlife and protect the deceased on their
+              journey to the next world.
+            </span>
+            <span>
+              The Ankh is a well-known symbol representing life, regeneration,
+              and eternity. Its shape combines the Tau cross, a symbol of life,
+              with the circle, a symbol of eternity. In ancient Egypt, gods were
+              often depicted holding the Ankh, and it was believed to ensure
+              eternal life in the afterlife.
+            </span>
+          </p>
+        </div>
+        <div class="top-describe-content">
+          <h2 class="top-describe-content-title">
+            <span>Ankh</span>
+            <span>of</span>
+            <span>Eternity</span>
+          </h2>
+
+          <div class="top-describe-content-text-wrapper">
+            <p class="top-describe-content-text">
+              <span class="u-text-block">
+                アンク は、生命、再生、永遠の象徴として知られています。
+              </span>
+              <span class="u-text-block-pc">
+                その形は、生命の象徴である タウ十字架と、
+              </span>
+              <span class="u-text-block-pc">
+                永遠を象徴する円を組み合わせたものです。
+              </span>
+            </p>
+            <p class="top-describe-content-text">
+              <span class="u-text-block-pc"> 古代エジプトでは、</span>
+              <span class="u-text-block-pc">
+                神々がアンクを手に持っている姿が描かれることが多く、
+              </span>
+              <span class="u-text-block-pc">
+                死後の世界でも永遠に生きられると考えられていました。
+              </span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="top-subpages l-container">
+        <ul class="top-subpages-list">
+          <li class="top-subpages-item">
+            <article class="c-subpages-item">
+              <a href="#">
+                <div class="c-subpages-item-image">
+                  <picture>
+                    <source
+                      srcset="img/image_subpages_01_pc.jpg"
+                      media="(min-width: 768px)"
+                    />
+                    <img
+                      src="img/image_subpages_01_sp.jpg"
+                      alt=""
+                      width="680"
+                      height="448"
+                    />
+                  </picture>
+                </div>
+                <div class="c-subpages-item-info">
+                  <div class="c-subpages-item-title">
+                    <div class="c-title">
+                      <span class="c-title-en">Travel</span>
+                      <h3 class="c-title-ja">旅行案内</h3>
+                      <span class="c-title-line"></span>
+                    </div>
+                  </div>
+                  <p class="c-subpages-item-description">
+                    旅行案内についての詳細はこちらから
+                  </p>
+                  <div class="c-subpages-item-button">
+                    <span class="c-arrow c-arrow--subpages"></span>
+                  </div>
+                </div>
+              </a>
+            </article>
+          </li>
+          <li class="top-subpages-item">
+            <article class="c-subpages-item">
+              <a href="#">
+                <div class="c-subpages-item-image">
+                  <picture>
+                    <source
+                      srcset="img/image_subpages_02_pc.jpg"
+                      media="(min-width: 768px)"
+                    />
+                    <img
+                      src="img/image_subpages_02_sp.jpg"
+                      alt=""
+                      width="680"
+                      height="448"
+                    />
+                  </picture>
+                </div>
+                <div class="c-subpages-item-info">
+                  <div class="c-subpages-item-title">
+                    <div class="c-title">
+                      <span class="c-title-en">Travel</span>
+                      <h3 class="c-title-ja">旅行案内</h3>
+                      <span class="c-title-line"></span>
+                    </div>
+                  </div>
+                  <p class="c-subpages-item-description">
+                    旅行案内についての詳細はこちらから
+                  </p>
+                  <div class="c-subpages-item-button">
+                    <span class="c-arrow c-arrow--subpages"></span>
+                  </div>
+                </div>
+              </a>
+            </article>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="l-footer">
+      <div class="l-footer-inner">
+        <section class="footer-info">
+          <div class="footer-logo">
+            <img src="img/logo.svg" alt="logo" width="100" height="100" />
+          </div>
+          <div class="footer-info-content">
+            <div class="footer-info-text">
+              <h2 class="footer-info-title">Ankh of Eternity</h2>
+              <p class="footer-info-address">
+                <span>〒123-4567</span>
+                <span>東京都 銀杏区丸の内5-8-24</span>
+              </p>
+              <p class="footer-info-phone">
+                <a href="tel:0120-123-4567">TEL.01-2345-6789</a>
+                <span> FAX.01-2345-6789</span>
+              </p>
+            </div>
+            <ul class="footer-info-sns">
+              <li class="footer-info-sns-item footer-info-sns-item--instagram">
+                <a href="#">
+                  <img
+                    src="img/Icon_instagram.svg"
+                    alt="instagram"
+                    width="32"
+                    height="32"
+                  />
+                </a>
+              </li>
+              <li class="footer-info-sns-item footer-info-sns-item--youtube">
+                <a href="#">
+                  <img
+                    src="img/Icon_youtube.svg"
+                    alt="youtube"
+                    width="39"
+                    height="27"
+                  />
+                </a>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <div class="footer-other">
+          <section class="footer-sitemap">
+            <div class="c-title">
+              <span class="c-title-en">Sitemap</span>
+              <h3 class="c-title-ja">サイトマップ</h3>
+              <span class="c-title-line"></span>
+            </div>
+
+            <div class="footer-sitemap-content">
+              <ul class="footer-sitemap-list">
+                <li class="footer-sitemap-item">
+                  <a href="#">ホーム</a>
+                </li>
+                <li class="footer-sitemap-item">
+                  <a href="#">取扱いブランド</a>
+                </li>
+                <li class="footer-sitemap-item">
+                  <a href="#">私たちについて</a>
+                </li>
+                <li class="footer-sitemap-item">
+                  <a href="#">会社概要</a>
+                </li>
+                <li class="footer-sitemap-item">
+                  <a href="#">お知らせ</a>
+                </li>
+                <li class="footer-sitemap-item">
+                  <a href="#">アクセス</a>
+                </li>
+              </ul>
+              <ul class="footer-sitemap-list">
+                <li class="footer-sitemap-item">
+                  <a href="#">サイズで見る</a>
+                </li>
+                <li class="footer-sitemap-item">
+                  <a href="#">産地で見る</a>
+                </li>
+                <li class="footer-sitemap-item">
+                  <a href="#">素材で見る</a>
+                </li>
+                <li class="footer-sitemap-item">
+                  <a href="#">ペルシャ絨毯</a>
+                </li>
+                <li class="footer-sitemap-item">
+                  <a href="#">その他の工芸品</a>
+                </li>
+                <li class="footer-sitemap-item">
+                  <a href="#">ギャラリー</a>
+                </li>
+              </ul>
+              <ul class="footer-sitemap-list">
+                <li class="footer-sitemap-item">
+                  <a href="#">お問い合わせ</a>
+                </li>
+                <li class="footer-sitemap-item">
+                  <a href="#">サイトマップ</a>
+                </li>
+                <li class="footer-sitemap-item">
+                  <a href="#">プライバシーポリシー</a>
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="footer-access">
+            <div class="c-title">
+              <span class="c-title-en">Access</span>
+              <h3 class="c-title-ja">アクセス</h3>
+              <span class="c-title-line"></span>
+            </div>
+
+            <div class="footer-access-content">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3241.325827209411!2d139.76540491522243!3d35.68116758019445!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188b76ff9e192f%3A0x2d8e8261c8f01b8b!2z44CSMTAwLTAwNDEg5p2x5Lqs6YO95riL6LC35Yy65riL6LC35Yy6!5e0!3m2!1sja!2sjp!4v1736454567890!5m2!1sja!2sjp"
+                title="Google Maps"
+                width="600"
+                height="450"
+                style="border: 0"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <div class="footer-copyright">
+        <small> Copyright© 2024 All Rights Reserved. </small>
+      </div>
+    </footer>
+  </body>
 </html>

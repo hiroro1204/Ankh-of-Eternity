@@ -5,4 +5,80 @@ component > title
 ------------------------------
 */
 .c-title {
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-rows: auto auto;
+  width: fit-content;
+  gap: 20rem 8rem;
+
+  @include g.mq() {
+    gap: 24rem 16rem;
+  }
+}
+
+.c-title-en {
+  grid-column: 1 / 2;
+  grid-row: 1 / 2;
+  font-family: var(--font-family-en);
+  font-size: 32rem;
+  line-height: auto;
+  letter-spacing: 0.05em;
+  color: var(--color-font-white);
+}
+
+.c-title-ja {
+  grid-column: 2 / 3;
+  grid-row: 1 / 2;
+  align-self: end;
+  margin-bottom: 1rem;
+  font-size: 14rem;
+  letter-spacing: 0.1em;
+  color: var(--color-font-white);
+  opacity: 0.59;
+}
+
+.c-title-line {
+  display: flex;
+  height: 8rem;
+  gap: 8rem;
+  align-items: center;
+
+  &::before {
+    content: "";
+    width: 50rem;
+    height: 1rem;
+    background-color: var(--color-font-white);
+  }
+
+  &::after {
+    content: "";
+    width: 6rem;
+    height: 100%;
+    border-left: 1px solid var(--color-font-white);
+    border-right: 1px solid var(--color-font-white);
+  }
+}
+
+.c-title-lg {
+  display: grid;
+  width: fit-content;
+}
+
+.c-title-lg-en {
+  font-family: var(--font-family-en);
+  font-size: 48rem;
+  line-height: auto;
+  letter-spacing: 0.05em;
+  color: var(--color-font-primary);
+
+  @include g.mq() {
+    font-size: 56rem;
+  }
+}
+
+.c-title-lg-ja {
+  font-size: 16rem;
+  line-height: 2.5;
+  letter-spacing: 0.1em;
+  justify-self: center;
 }

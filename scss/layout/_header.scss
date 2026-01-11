@@ -4,5 +4,274 @@
 layout > header
 ------------------------------
 */
-.header {
+
+.l-header {
+  // ハンバーガーメニューボタンのサイズ（通常時）
+  --header-menu-button-width: 40rem;
+  --header-menu-button-height: 13rem;
+  --header-menu-button-width-pc: 30rem;
+  --header-menu-button-height-pc: 13rem;
+
+  // ハンバーガーメニューボタンの位置（通常時）
+  --header-menu-button-top: 38rem;
+  --header-menu-button-right: 20rem;
+  --header-menu-button-top-pc: 39rem;
+  --header-menu-button-right-pc: 45rem;
+
+  // ハンバーガーメニューボタンのサイズ（固定時・正方形）
+  --header-menu-button-fixed-size: 56rem;
+  --header-menu-button-fixed-size-pc: 60rem;
+
+  // ハンバーガーメニューボタンの背景色・角丸（固定時）
+  --header-menu-button-fixed-bg: rgba(0, 0, 0, 0.4);
+  --header-menu-button-fixed-radius: 4rem;
+
+  // ハンバーガーメニューのライン
+  --header-menu-line-height: 1rem;
+  --header-menu-line-gap: 6rem;
+
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 80rem;
+  z-index: var(--z-index-header);
+  opacity: 0;
+
+  @include g.mq() {
+    height: 120rem;
+  }
+}
+
+.l-header-menu-open-button,
+.l-header-menu-close-button {
+  width: var(--header-menu-button-width);
+  height: var(--header-menu-button-height);
+  position: absolute;
+  top: var(--header-menu-button-top);
+  right: var(--header-menu-button-right);
+  background-color: transparent;
+  // フェードイン/アウトアニメーション用のtransitionを設定
+  transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &::before,
+  &::after {
+    content: "";
+    width: 100%;
+    height: var(--header-menu-line-height);
+    background-color: var(--color-font-white);
+    position: absolute;
+    left: 0;
+  }
+
+  @include g.mq() {
+    width: var(--header-menu-button-width-pc);
+    height: var(--header-menu-button-height-pc);
+    top: var(--header-menu-button-top-pc);
+    right: var(--header-menu-button-right-pc);
+  }
+}
+
+.l-header-menu-open-button {
+  // 通常時は表示（.is-fixedが付いたときに非表示になる）
+  opacity: 1;
+
+  &::before {
+    top: 0;
+  }
+
+  &::after {
+    bottom: 0;
+  }
+}
+
+.l-header-menu-close-button {
+  position: absolute;
+
+  &::before,
+  &::after {
+    top: 50%;
+    left: 0;
+    position: absolute;
+    translate: 0 -50%;
+  }
+
+  &::before {
+    rotate: 16.7deg;
+  }
+
+  &::after {
+    rotate: -16.7deg;
+  }
+
+  @include g.mq() {
+    &::before {
+      rotate: 21.8deg;
+    }
+
+    &::after {
+      rotate: -21.8deg;
+    }
+  }
+}
+
+/* スクロール位置で固定した後のスタイル */
+.l-header.is-fixed {
+  position: fixed;
+  z-index: var(--z-index-header);
+
+  .l-header-logo--kv {
+    display: none;
+  }
+
+  .l-header-menu-open-button {
+    // 通常時のボタンは非表示
+    display: none;
+  }
+
+  .l-header-menu-open-button--fixed {
+    // 固定時用のボタンを表示
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 0.15s linear, visibility 0s linear;
+  }
+}
+
+.l-header-menu-open-button--fixed {
+  // 固定時用のボタン（通常時は非表示）
+  visibility: hidden;
+  width: var(--header-menu-button-fixed-size);
+  height: var(--header-menu-button-fixed-size);
+  position: absolute;
+  background-color: var(--header-menu-button-fixed-bg);
+  border-radius: var(--header-menu-button-fixed-radius);
+  opacity: 0;
+  transition: opacity 0.15s linear, visibility 0s linear 0.15s;
+  // 通常時のボタン中心位置に合わせる
+  top: calc(
+    var(--header-menu-button-top) + var(--header-menu-button-height) / 2 -
+      var(--header-menu-button-fixed-size) / 2
+  );
+  right: calc(
+    var(--header-menu-button-right) + var(--header-menu-button-width) / 2 -
+      var(--header-menu-button-fixed-size) / 2
+  );
+
+  @include g.mq() {
+    width: var(--header-menu-button-fixed-size-pc);
+    height: var(--header-menu-button-fixed-size-pc);
+    top: calc(
+      var(--header-menu-button-top-pc) + var(--header-menu-button-height-pc) / 2 -
+        var(--header-menu-button-fixed-size-pc) / 2
+    );
+    right: calc(
+      var(--header-menu-button-right-pc) + var(--header-menu-button-width-pc) /
+        2 - var(--header-menu-button-fixed-size-pc) / 2
+    );
+  }
+
+  &::before,
+  &::after {
+    content: "";
+    width: var(--header-menu-button-width);
+    height: var(--header-menu-line-height);
+    background-color: var(--color-font-white);
+    position: absolute;
+    left: 50%;
+    translate: -50% 0;
+  }
+
+  &::before {
+    top: calc(50% - var(--header-menu-line-gap));
+  }
+
+  &::after {
+    top: calc(50% + var(--header-menu-line-gap));
+  }
+
+  @include g.mq() {
+    &::before,
+    &::after {
+      width: var(--header-menu-button-width-pc);
+    }
+  }
+}
+
+.l-header-logo {
+  width: 200rem;
+  aspect-ratio: 1/1;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.4);
+  box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+  position: absolute;
+  top: -104rem;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+
+  @include g.mq() {
+    width: 391rem;
+    top: -243rem;
+  }
+
+  .l-header-logo-image {
+    width: 96rem;
+    aspect-ratio: 1/1;
+    padding-bottom: 6rem;
+
+    @include g.mq() {
+      width: 148rem;
+      padding-bottom: 14rem;
+    }
+  }
+}
+
+.l-header-menu {
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.9);
+  position: relative;
+  z-index: var(--z-index-menu);
+  transition: opacity 0.3s ease-in-out;
+  opacity: 0;
+
+  &::backdrop {
+    display: none;
+  }
+}
+
+.l-header-menu-nav {
+  padding: 228rem 20rem 0;
+
+  @include g.mq() {
+    padding: 244rem 320rem 0;
+  }
+}
+
+.l-header-menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24rem;
+}
+
+.l-header-menu-item {
+  a {
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+  }
+}
+
+.l-header-menu-text-en {
+  font-size: 32rem;
+  font-family: var(--font-family-en);
+  color: var(--color-font-white);
+  line-height: normal;
+}
+
+.l-header-menu-text-ja {
+  font-size: 14rem;
+  color: color-mix(in srgb, var(--color-font-white) 59%, transparent);
 }
