@@ -37,21 +37,25 @@ export const initializeHamburgerMenu = () => {
 
   /**
    * スクロール位置を復元する
+   * @returns {Promise<void>} スクロール位置の復元が完了したら解決するPromise
    */
   const unlockScroll = () => {
-    const root = document.documentElement;
+    return new Promise((resolve) => {
+      const root = document.documentElement;
 
-    // position: fixedを解除
-    root.style.overflow = "";
-    document.body.style.overflow = "";
-    root.style.position = "";
-    root.style.top = "";
-    root.style.width = "";
+      // position: fixedを解除
+      root.style.overflow = "";
+      document.body.style.overflow = "";
+      root.style.position = "";
+      root.style.top = "";
+      root.style.width = "";
 
-    // position: fixedを解除した後に、確実にスクロール位置を復元
-    // 次のフレームで実行することで、ブラウザの自動調整を回避
-    requestAnimationFrame(() => {
-      window.scrollTo(0, scrollPosition);
+      // position: fixedを解除した後に、確実にスクロール位置を復元
+      // 次のフレームで実行することで、ブラウザの自動調整を回避
+      requestAnimationFrame(() => {
+        window.scrollTo(0, scrollPosition);
+        resolve();
+      });
     });
   };
 
@@ -118,18 +122,13 @@ export const initializeHamburgerMenu = () => {
     menu.close();
     // 閉じた後にスタイルをリセット（次の開くアニメーションのために）
     menu.style.opacity = "";
-    unlockScroll();
+    await unlockScroll();
 
     // ターゲット要素が指定されている場合は、復元後にその要素へスクロール
     if (targetElement) {
-      // スクロール位置が復元されるのを待ってからスクロール
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          window.scrollTo({
-            top: targetPosition,
-            behavior: "smooth",
-          });
-        });
+      window.scrollTo({
+        top: targetPosition,
+        behavior: "smooth",
       });
     }
   };
