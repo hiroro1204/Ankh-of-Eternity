@@ -7,7 +7,7 @@ page > top > top-kv
 .top-kv {
   height: 100vh;
   background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
-    url(/img/fv.jpg);
+    url("../img/fv.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -18,36 +18,42 @@ page > top > top-kv
 }
 
 .top-kv-overlay {
+  --r: 0vmax; /* アニメーションで拡大する穴の半径 */
+  --blur: 24px; /* 画像のオーバーレイにかけるブラーの強さ */
+  --mask-color: rgba(
+    0,
+    0,
+    0,
+    0.8
+  ); /* アニメーションで拡大する穴の色（穴の内側は透明、外側は不透明（黒が残る）） */
+  --mask-size: 40px; /* アニメーションで拡大する穴のサイズ（穴の半径からこのサイズ分を引いた分が穴の内側の透明部分のサイズ） */
+
   position: absolute;
   top: 0;
   left: 0;
   inset: 0;
-  // background-color: var(--color-bg-darkblue);
-  backdrop-filter: blur(24px);
-
-  /* 穴の半径をCSS変数で制御 */
-  --r: 0vmax;
+  backdrop-filter: blur(var(--blur));
 
   /* KVアニメーションのためのマスク */
-  /* 穴の内側は透明、外側は不透明（黒が残る） */
+  /* 穴の内側は透明、外側は不透明にして、縁の輪郭をぼやけさせる */
   -webkit-mask-image: radial-gradient(
     circle at 50% 50%,
     transparent 0,
-    transparent calc(var(--r) - 40px),
-    rgba(0, 0, 0, 0.8) var(--r)
+    transparent calc(var(--r) - var(--mask-size)),
+    var(--mask-color) var(--r)
   );
   mask-image: radial-gradient(
     circle at 50% 50%,
     transparent 0,
-    transparent calc(var(--r) - 40px),
-    rgba(0, 0, 0, 0.8) var(--r)
+    transparent calc(var(--r) - var(--mask-size)),
+    var(--mask-color) var(--r)
   );
 
   will-change: -webkit-mask-image, mask-image;
 }
 
 .top-kv-copy {
-  z-index: 2;
+  z-index: var(--z-index-default);
   color: var(--color-font-white);
   position: relative;
 }

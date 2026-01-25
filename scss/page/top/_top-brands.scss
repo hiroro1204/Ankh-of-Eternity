@@ -41,7 +41,7 @@ page > top > top-brands
     left: 0;
     width: 100%;
     height: 100%;
-    background-image: url(/img/bg_brand_sp.jpg);
+    background-image: url("../img/bg_brand_sp.jpg");
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
@@ -49,7 +49,7 @@ page > top > top-brands
 
     @include g.mq() {
       width: 1320rem;
-      background-image: url(/img/bg_brand_pc.jpg);
+      background-image: url("../img/bg_brand_pc.jpg");
     }
   }
 }

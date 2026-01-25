@@ -401,7 +401,7 @@ component > arrow
   width: 18rem;
   height: 26rem;
   display: block;
-  mask-image: url(/img/arrow.svg);
+  mask-image: url("../img/arrow.svg");
   mask-size: contain;
   mask-repeat: no-repeat;
   mask-position: center;
@@ -499,7 +499,7 @@ component > news-item
   display: block;
   width: 18rem;
   height: 26rem;
-  mask-image: url(/img/arrow.svg);
+  mask-image: url("../img/arrow.svg");
   mask-size: contain;
   mask-repeat: no-repeat;
   mask-position: center;
@@ -1143,16 +1143,12 @@ layout > footer
 }
 
 /*!
-page > top > top-common
-------------------------------
-*/
-/*!
 page > top > top-kv
 ------------------------------
 */
 .top-kv {
   height: 100vh;
-  background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url(/img/fv.jpg);
+  background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url("../img/fv.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -1163,22 +1159,29 @@ page > top > top-kv
 }
 
 .top-kv-overlay {
+  --r: 0vmax; /* アニメーションで拡大する穴の半径 */
+  --blur: 24px; /* 画像のオーバーレイにかけるブラーの強さ */
+  --mask-color: rgba(
+    0,
+    0,
+    0,
+    0.8
+  ); /* アニメーションで拡大する穴の色（穴の内側は透明、外側は不透明（黒が残る）） */
+  --mask-size: 40px; /* アニメーションで拡大する穴のサイズ（穴の半径からこのサイズ分を引いた分が穴の内側の透明部分のサイズ） */
   position: absolute;
   top: 0;
   left: 0;
   inset: 0;
-  backdrop-filter: blur(24px);
-  /* 穴の半径をCSS変数で制御 */
-  --r: 0vmax;
+  backdrop-filter: blur(var(--blur));
   /* KVアニメーションのためのマスク */
-  /* 穴の内側は透明、外側は不透明（黒が残る） */
-  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent 0, transparent calc(var(--r) - 40px), rgba(0, 0, 0, 0.8) var(--r));
-  mask-image: radial-gradient(circle at 50% 50%, transparent 0, transparent calc(var(--r) - 40px), rgba(0, 0, 0, 0.8) var(--r));
+  /* 穴の内側は透明、外側は不透明にして、縁の輪郭をぼやけさせる */
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent 0, transparent calc(var(--r) - var(--mask-size)), var(--mask-color) var(--r));
+  mask-image: radial-gradient(circle at 50% 50%, transparent 0, transparent calc(var(--r) - var(--mask-size)), var(--mask-color) var(--r));
   will-change: -webkit-mask-image, mask-image;
 }
 
 .top-kv-copy {
-  z-index: 2;
+  z-index: var(--z-index-default);
   color: var(--color-font-white);
   position: relative;
 }
@@ -1340,7 +1343,7 @@ page > top > top-brands
   left: 0;
   width: 100%;
   height: 100%;
-  background-image: url(/img/bg_brand_sp.jpg);
+  background-image: url("../img/bg_brand_sp.jpg");
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -1349,7 +1352,7 @@ page > top > top-brands
 @media screen and (min-width: 768px) {
   .top-brands::after {
     width: 1320rem;
-    background-image: url(/img/bg_brand_pc.jpg);
+    background-image: url("../img/bg_brand_pc.jpg");
   }
 }
 
@@ -1384,10 +1387,6 @@ page > top > top-brands
   }
 }
 
-/*!
-page > top > top-travel
-------------------------------
-*/
 /*!
 page > top > top-subpages
 ------------------------------

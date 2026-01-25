@@ -21,7 +21,7 @@ component > arrow
     width: 18rem;
     height: 26rem;
     display: block;
-    mask-image: url(/img/arrow.svg);
+    mask-image: url("../img/arrow.svg");
     mask-size: contain;
     mask-repeat: no-repeat;
     mask-position: center;

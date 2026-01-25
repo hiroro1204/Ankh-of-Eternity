@@ -3,9 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>コーディングテンプレート</title>
-    <meta name="description" content="ページの説明" />
+    <title>Ankh of Eternity | 絢爛なる織りの極致、ペルシャ絨毯</title>
+    <meta
+      name="description"
+      content="Ankh of Eternityは、ペルシャ絨毯の専門店です。歴史と文化を織り込んだ至宝の絨毯をお取り扱いしています。"
+    />
     <meta name="format-detection" content="telephone=no" />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Ankh of Eternity" />
 
     <!-- favicon/webclipicon -->
     <link rel="icon" href="img/favicon.ico" />
@@ -13,29 +18,38 @@
     <link rel="apple-touch-icon" href="img/webclip.png" />
 
     <!-- ogp -->
-    <meta property="og:site_name" content="サイト名" />
-    <meta property="og:url" content="URL" />
-    <meta property="og:type" content="website or article" />
-    <meta property="og:title" content="ページのタイトル" />
-    <meta property="og:description" content="ページの説明" />
-    <meta property="og:image" content="URL" />
+    <meta property="og:site_name" content="Ankh of Eternity" />
+    <meta property="og:url" content="https://hiron-folio.com/portfolio/lp/ankh-of-eternity/" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Ankh of Eternity | 絢爛なる織りの極致、ペルシャ絨毯"
+    />
+    <meta
+      property="og:description"
+      content="Ankh of Eternityは、ペルシャ絨毯の専門店です。歴史と文化を織り込んだ至宝の絨毯をお取り扱いしています。"
+    />
+    <meta property="og:image" content="https://hiron-folio.com/portfolio/lp/ankh-of-eternity/img/ogp.png" />
     <meta property="og:locale" content="ja_JP" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:description" content="ページの説明" />
-    <meta name="twitter:image:src" content="URL" />
+    <meta
+      name="twitter:title"
+      content="Ankh of Eternity | 絢爛なる織りの極致、ペルシャ絨毯"
+    />
+    <meta
+      name="twitter:description"
+      content="Ankh of Eternityは、ペルシャ絨毯の専門店です。歴史と文化を織り込んだ至宝の絨毯をお取り扱いしています。"
+    />
+    <meta name="twitter:image" content="https://hiron-folio.com/portfolio/lp/ankh-of-eternity/img/ogp.png" />
 
     <!-- google fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400..900&family=Shippori+Mincho:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&family=Shippori+Mincho&display=swap" rel="stylesheet">
 
     <!-- css -->
     <link rel="stylesheet" href="css/style.css" />
 
-    <!-- js -->
     <!-- GSAP -->
     <script
       src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"
@@ -44,13 +58,15 @@
       referrerpolicy="no-referrer"
       defer
     ></script>
+    
+    <!-- js -->
     <script type="module" src="js/main.js"></script>
   </head>
 
   <body>
     <header class="l-header js-header">
-      <div class="l-header-logo l-header-logo--kv">
-        <a href="/">
+      <h1 class="l-header-logo l-header-logo--kv">
+        <a href="#">
           <img
             class="l-header-logo-image"
             src="img/logo.svg"
@@ -59,45 +75,48 @@
             height="100"
           />
         </a>
-      </div>
-      <dialog class="l-header-menu js-header-menu" aria-label="メニュー">
+      </h1>
+      <dialog
+        class="l-header-menu js-header-menu"
+        aria-label="メインナビゲーション"
+      >
         <button
           aria-label="メニューを閉じる"
           class="l-header-menu-close-button js-header-menu-close-button"
         ></button>
         <div class="l-header-logo">
-          <a href="/">
+          <a href="#">
             <img
               class="l-header-logo-image"
               src="img/logo.svg"
-              alt="logo"
+              alt="Ankh of Eternity"
               width="100"
               height="100"
             />
           </a>
         </div>
-        <nav class="l-header-menu-nav" aria-label="メニュー">
+        <nav class="l-header-menu-nav" aria-label="グローバルメニュー">
           <ul class="l-header-menu-list">
             <li class="l-header-menu-item l-header-menu-item--top">
-              <a href="/">
+              <a href="#information">
                 <span class="l-header-menu-text-en">Information</span>
                 <span class="l-header-menu-text-ja">新着情報</span>
               </a>
             </li>
             <li class="l-header-menu-item">
-              <a href="/">
+              <a href="#brands">
                 <span class="l-header-menu-text-en">Brands</span>
                 <span class="l-header-menu-text-ja">取り扱いブランド</span>
               </a>
             </li>
             <li class="l-header-menu-item">
-              <a href="/">
+              <a href="#subpages">
                 <span class="l-header-menu-text-en">Travel</span>
                 <span class="l-header-menu-text-ja">旅行案内</span>
               </a>
             </li>
             <li class="l-header-menu-item">
-              <a href="/">
+              <a href="#">
                 <span class="l-header-menu-text-en">Recruit</span>
                 <span class="l-header-menu-text-ja">採用情報</span>
               </a>
@@ -132,7 +151,7 @@
         </div>
       </div>
 
-      <section class="top-information l-container-s js-top-information">
+      <section id="information" class="top-information l-container-s js-top-information">
         <div class="top-information-title">
           <div class="c-title">
             <span class="c-title-en">Information</span>
@@ -159,7 +178,7 @@
                   >2024.02.06</time
                 >
                 <h3 class="c-news-item-title">
-                  Wehサイトをリニューアルしました
+                  Webサイトをリニューアルしました
                 </h3>
               </a>
             </article>
@@ -185,7 +204,7 @@
         </div>
       </section>
 
-      <section class="top-brands l-container">
+      <section id="brands" class="top-brands l-container">
         <div class="top-brands-title">
           <div class="c-title-lg">
             <span class="c-title-lg-en">Brands</span>
@@ -200,7 +219,7 @@
                 <div class="c-brands-item-image">
                   <img
                     src="img/image_brand-item_01.jpg"
-                    alt=""
+                    alt="Caravan of Dreams - 踏みしめれば、夢の世界へ旅立つ"
                     width="1500"
                     height="1000"
                   />
@@ -227,7 +246,7 @@
                 <div class="c-brands-item-image">
                   <img
                     src="img/image_brand-item_02.jpg"
-                    alt=""
+                    alt="Silk Road Treasures - 歴史と文化を織り込んだ、至宝の絨毯"
                     width="1500"
                     height="1000"
                   />
@@ -254,7 +273,7 @@
                 <div class="c-brands-item-image">
                   <img
                     src="img/image_brand-item_03.jpg"
-                    alt=""
+                    alt="Persian Palace Rugs - 王侯貴族も愛した、格式と伝統の絨毯"
                     width="1500"
                     height="1000"
                   />
@@ -281,7 +300,7 @@
                 <div class="c-brands-item-image">
                   <img
                     src="img/image_brand-item_04.jpg"
-                    alt=""
+                    alt="The Woven Oasis - 王侯貴族も愛した、格式と伝統の絨毯"
                     width="1500"
                     height="1000"
                   />
@@ -303,12 +322,12 @@
         </ul>
       </section>
 
-      <section class="top-describe l-container">
+      <section id="describe" class="top-describe l-container">
         <div class="top-describe-image">
           <div class="top-describe-image-parallax">
             <img
-              src="/img/bg_describe_pc.jpg"
-              alt=""
+              src="img/bg_describe_pc.jpg"
+              alt="ペルシャ絨毯の背景画像"
               width="100"
               height="100"
             />
@@ -361,7 +380,7 @@
         </div>
       </section>
 
-      <section class="top-subpages l-container">
+      <section id="subpages" class="top-subpages l-container">
         <ul class="top-subpages-list">
           <li class="top-subpages-item">
             <article class="c-subpages-item">
@@ -374,7 +393,7 @@
                     />
                     <img
                       src="img/image_subpages_01_sp.jpg"
-                      alt=""
+                      alt="旅行案内"
                       width="680"
                       height="448"
                     />
@@ -409,7 +428,7 @@
                     />
                     <img
                       src="img/image_subpages_02_sp.jpg"
-                      alt=""
+                      alt="旅行案内"
                       width="680"
                       height="448"
                     />
@@ -441,7 +460,14 @@
       <div class="l-footer-inner">
         <section class="footer-info">
           <div class="footer-logo">
-            <img src="img/logo.svg" alt="logo" width="100" height="100" />
+            <a href="#">
+              <img
+                src="img/logo.svg"
+                alt="Ankh of Eternity"
+                width="100"
+                height="100"
+              />
+            </a>
           </div>
           <div class="footer-info-content">
             <div class="footer-info-text">
@@ -452,7 +478,7 @@
               </p>
               <p class="footer-info-phone">
                 <a href="tel:0120-123-4567">TEL.01-2345-6789</a>
-                <span> FAX.01-2345-6789</span>
+                <span>FAX.01-2345-6789</span>
               </p>
             </div>
             <ul class="footer-info-sns">
@@ -494,7 +520,7 @@
                   <a href="#">ホーム</a>
                 </li>
                 <li class="footer-sitemap-item">
-                  <a href="#">取扱いブランド</a>
+                  <a href="#brands">取扱いブランド</a>
                 </li>
                 <li class="footer-sitemap-item">
                   <a href="#">私たちについて</a>
